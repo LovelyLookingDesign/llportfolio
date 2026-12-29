@@ -1,0 +1,2686 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LovelyLooking — Эстетичные и интерактивные сайты без ежемесячной платы</title>
+  <meta name="description" content="Создаю эстетичные и интерактивные сайты для малого бизнеса и частных мастеров. Сайты-визитки от 5 000 ₽, каталоги, квизы и заявки сразу в Telegram. Без абонентской платы за хостинг." />
+  <meta name="theme-color" content="#500711" />
+
+  <!-- Open Graph для красивого превью в Telegram и WhatsApp -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="LovelyLooking — Эстетичные и интерактивные сайты" />
+  <meta property="og:description" content="Уникальный дизайн, идеальный мобайл, запуск от 3–5 дней и 0 ₽/мес за хостинг. Заявки сразу в Telegram." />
+  <!-- TODO: загрузите обложку 1200×630 рядом с index.html и замените путь ниже на полный URL -->
+  <meta property="og:image" content="./og-cover.jpg" />
+  <meta property="og:locale" content="ru_RU" />
+
+  <!-- Встроенный SVG-фавикон (бантик в палитре Garnet + Cotton candy) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23500711'/%3E%3Cpath d='M32 32 C22 18, 9 18, 12 31 C14 39, 25 36, 32 32 Z M32 32 C42 18, 55 18, 52 31 C50 39, 39 36, 32 32 Z' fill='%23ED9BBD'/%3E%3Cpath d='M29 34 C24 44, 18 49, 15 53 M35 34 C40 44, 46 49, 49 53' stroke='%23ED9BBD' stroke-width='4' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='32' cy='32' r='4.5' fill='%23FCEBF2'/%3E%3C/svg%3E" />
+
+  <!-- Резервные шрифты с полной кириллицей (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Oranienbaum&family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ======================================================================
+       ЛОКАЛЬНЫЕ ШРИФТЫ (из Шрифтотеки):
+       Когда скачаете файлы и переведёте их в .woff2, положите в папку ./fonts/
+       рядом с index.html и просто раскомментируйте блок ниже.
+       Они автоматически встанут вместо резервных шрифтов и будут работать без VPN.
+    ======================================================================
+    @font-face {
+      font-family: 'Good Vibes Pro';
+      src: url('./fonts/GoodVibesPro.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Nyght Serif';
+      src: url('./fonts/NyghtSerif-Regular.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Nyght Serif';
+      src: url('./fonts/NyghtSerif-RegularItalic.woff2') format('woff2');
+      font-weight: 400;
+      font-style: italic;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Ray Typewriter';
+      src: url('./fonts/RayTypewriter.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    */
+
+    :root {
+      /* Палитра референса 2: Garnet + Cotton candy */
+      --garnet: #500711;
+      --garnet-deep: #37040B;
+      --garnet-soft: #680E1B;
+      --garnet-ink: #6D1422;
+      --pink: #ED9BBD;
+      --pink-deep: #DC82A7;
+      --pink-soft: #F5C3D7;
+      --blush: #FCEBF2;
+      --blush-line: #F7D3E3;
+
+      /* Шрифты (работают сразу + авто-подхват локальных после раскомментирования) */
+      --font-script: 'Good Vibes Pro', 'Great Vibes', cursive;
+      --font-display: 'Nyght Serif', 'Oranienbaum', Georgia, serif;
+      --font-editorial: 'Spectral', Georgia, serif;
+      --font-type: 'Ray Typewriter', 'IBM Plex Mono', monospace;
+      --font-body: 'Golos Text', system-ui, -apple-system, sans-serif;
+
+      /* Бесшовные кружевные фестоны и фактурные обои */
+      --lace-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='36' viewBox='0 0 80 36'%3E%3Cpath d='M0,36 L0,18 Q20,-1 40,18 Q60,-1 80,18 L80,36 Z' fill='%23ED9BBD'/%3E%3Cpath d='M0,18 Q20,-1 40,18 Q60,-1 80,18' fill='none' stroke='%23FCEBF2' stroke-width='2'/%3E%3Cpath d='M6,23 Q20,8 34,23 M46,23 Q60,8 74,23' fill='none' stroke='%23FCEBF2' stroke-width='1.1' stroke-dasharray='2 3'/%3E%3Ccircle cx='20' cy='21' r='3.6' fill='%23500711'/%3E%3Ccircle cx='60' cy='21' r='3.6' fill='%23500711'/%3E%3Ccircle cx='0' cy='27' r='1.8' fill='%23FCEBF2'/%3E%3Ccircle cx='40' cy='27' r='1.8' fill='%23FCEBF2'/%3E%3Ccircle cx='80' cy='27' r='1.8' fill='%23FCEBF2'/%3E%3C/svg%3E");
+      --lace-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='36' viewBox='0 0 80 36'%3E%3Cpath d='M0,0 L0,18 Q20,37 40,18 Q60,37 80,18 L80,0 Z' fill='%23ED9BBD'/%3E%3Cpath d='M0,18 Q20,37 40,18 Q60,37 80,18' fill='none' stroke='%23FCEBF2' stroke-width='2'/%3E%3Cpath d='M6,13 Q20,28 34,13 M46,13 Q60,28 74,13' fill='none' stroke='%23FCEBF2' stroke-width='1.1' stroke-dasharray='2 3'/%3E%3Ccircle cx='20' cy='15' r='3.6' fill='%23500711'/%3E%3Ccircle cx='60' cy='15' r='3.6' fill='%23500711'/%3E%3Ccircle cx='0' cy='9' r='1.8' fill='%23FCEBF2'/%3E%3Ccircle cx='40' cy='9' r='1.8' fill='%23FCEBF2'/%3E%3Ccircle cx='80' cy='9' r='1.8' fill='%23FCEBF2'/%3E%3C/svg%3E");
+      --lace-mini-bottom: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='10' viewBox='0 0 32 10'%3E%3Cpath d='M0,0 L32,0 L32,3 Q24,10 16,3 Q8,10 0,3 Z' fill='%23500711'/%3E%3Cpath d='M0,3 Q8,10 16,3 Q24,10 32,3' fill='none' stroke='%23ED9BBD' stroke-width='1.2'/%3E%3C/svg%3E");
+      --wallpaper-garnet: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='76' viewBox='0 0 76 76'%3E%3Cpath d='M38 0 L76 38 L38 76 L0 38 Z' fill='none' stroke='%236B111F' stroke-width='0.9' opacity='0.58'/%3E%3Ccircle cx='38' cy='38' r='4.2' fill='none' stroke='%23ED9BBD' stroke-width='0.75' opacity='0.14'/%3E%3Ccircle cx='0' cy='0' r='1.5' fill='%23ED9BBD' opacity='0.18'/%3E%3Ccircle cx='76' cy='0' r='1.5' fill='%23ED9BBD' opacity='0.18'/%3E%3Ccircle cx='0' cy='76' r='1.5' fill='%23ED9BBD' opacity='0.18'/%3E%3Ccircle cx='76' cy='76' r='1.5' fill='%23ED9BBD' opacity='0.18'/%3E%3Ccircle cx='38' cy='38' r='1.3' fill='%23ED9BBD' opacity='0.2'/%3E%3Cpath d='M38 14 Q42 20 38 26 Q34 20 38 14 M38 50 Q42 56 38 62 Q34 56 38 50 M14 38 Q20 34 26 38 Q20 42 14 38 M50 38 Q56 34 62 38 Q56 42 50 38' fill='none' stroke='%23ED9BBD' stroke-width='0.7' opacity='0.12'/%3E%3C/svg%3E");
+      --wallpaper-pink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='68' height='68' viewBox='0 0 68 68'%3E%3Cpath d='M34 0 L68 34 L34 68 L0 34 Z' fill='none' stroke='%23FCEBF2' stroke-width='0.95' opacity='0.52'/%3E%3Ccircle cx='34' cy='34' r='3.5' fill='none' stroke='%23FCEBF2' stroke-width='0.9' opacity='0.5'/%3E%3Ccircle cx='0' cy='34' r='1.5' fill='%23500711' opacity='0.1'/%3E%3Ccircle cx='68' cy='34' r='1.5' fill='%23500711' opacity='0.1'/%3E%3Ccircle cx='34' cy='0' r='1.5' fill='%23500711' opacity='0.1'/%3E%3Ccircle cx='34' cy='68' r='1.5' fill='%23500711' opacity='0.1'/%3E%3Cpath d='M34 14 Q37 19 34 24 Q31 19 34 14 M34 44 Q37 49 34 54 Q31 49 34 44' fill='%23FCEBF2' opacity='0.34'/%3E%3C/svg%3E");
+      --paper-lines: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 27px,
+        rgba(80, 7, 17, 0.13) 28px
+      );
+      --corner-lace-blush: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180' fill='none'%3E%3Cpath d='M0 0 H180 C150 22 140 50 112 62 C88 72 72 88 62 112 C50 140 22 150 0 180 Z' fill='%23FCEBF2' opacity='0.11'/%3E%3Cpath d='M0 0 H158 C128 24 114 48 92 60 C72 71 71 72 60 92 C48 114 24 128 0 158' stroke='%23FCEBF2' stroke-width='1.5' opacity='0.6'/%3E%3Cpath d='M8 8 H126 C100 28 84 44 68 58 C54 72 44 88 28 108 L8 126' stroke='%23ED9BBD' stroke-width='1.2' stroke-dasharray='3 4' opacity='0.75'/%3E%3Ccircle cx='34' cy='34' r='16' stroke='%23FCEBF2' stroke-width='1.3' opacity='0.55'/%3E%3Ccircle cx='34' cy='34' r='6' fill='%23ED9BBD' opacity='0.45'/%3E%3Ccircle cx='78' cy='22' r='4.5' fill='%23FCEBF2' opacity='0.45'/%3E%3Ccircle cx='22' cy='78' r='4.5' fill='%23FCEBF2' opacity='0.45'/%3E%3Ccircle cx='106' cy='16' r='2.5' fill='%23ED9BBD' opacity='0.55'/%3E%3Ccircle cx='16' cy='106' r='2.5' fill='%23ED9BBD' opacity='0.55'/%3E%3Cpath d='M52 14 C60 28, 72 28, 82 14 M14 52 C28 60, 28 72, 14 82' stroke='%23FCEBF2' stroke-width='1.1' opacity='0.55'/%3E%3C/svg%3E");
+      --corner-lace-garnet: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180' fill='none'%3E%3Cpath d='M0 0 H158 C128 24 114 48 92 60 C72 71 71 72 60 92 C48 114 24 128 0 158' stroke='%23500711' stroke-width='1.3' opacity='0.28'/%3E%3Cpath d='M8 8 H126 C100 28 84 44 68 58 C54 72 44 88 28 108 L8 126' stroke='%23FCEBF2' stroke-width='1.4' stroke-dasharray='3 4' opacity='0.8'/%3E%3Ccircle cx='34' cy='34' r='16' stroke='%23500711' stroke-width='1.2' opacity='0.28'/%3E%3Ccircle cx='34' cy='34' r='5.5' fill='%23FCEBF2' opacity='0.85'/%3E%3Ccircle cx='78' cy='22' r='4.5' fill='%23500711' opacity='0.22'/%3E%3Ccircle cx='22' cy='78' r='4.5' fill='%23500711' opacity='0.22'/%3E%3C/svg%3E");
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      background-color: var(--garnet);
+    }
+
+    body {
+      font-family: var(--font-editorial);
+      font-size: 16px;
+      line-height: 1.62;
+      color: var(--pink);
+      background-color: var(--garnet);
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* Доступный фокус с клавиатуры */
+    :focus-visible {
+      outline: 2px dashed var(--pink);
+      outline-offset: 4px;
+    }
+    .surface-pink :focus-visible,
+    .paper-card :focus-visible {
+      outline-color: var(--garnet);
+    }
+
+    /* Знак рубля — страховка, чтобы ₽ всегда выглядел ровно в любом шрифте */
+    .rub {
+      font-family: 'Golos Text', 'IBM Plex Mono', system-ui, sans-serif;
+      font-style: normal;
+      font-weight: 500;
+    }
+
+    /* Контейнер */
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin-inline: auto;
+      padding-inline: clamp(18px, 4vw, 36px);
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Роли типографики */
+    .script {
+      font-family: var(--font-script);
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      line-height: 1.18;
+    }
+    .display {
+      font-family: var(--font-display);
+      font-weight: 400;
+      letter-spacing: 0.02em;
+    }
+    .type {
+      font-family: var(--font-type);
+      font-weight: 400;
+      letter-spacing: 0.04em;
+    }
+    .ed-italic {
+      font-family: var(--font-editorial);
+      font-style: italic;
+      font-weight: 500;
+    }
+
+    /* Кружевные разделители между блоками Garnet ↔ Cotton candy */
+    .lace-divider {
+      position: relative;
+      width: 100%;
+      height: 36px;
+      margin-top: -1px;
+      margin-bottom: -1px;
+      background-color: var(--garnet);
+      background-repeat: repeat-x;
+      background-size: 80px 36px;
+      z-index: 5;
+      pointer-events: none;
+    }
+    .lace-divider.to-pink {
+      background-image: var(--lace-up);
+      background-position: bottom center;
+    }
+    .lace-divider.to-garnet {
+      background-image: var(--lace-down);
+      background-position: top center;
+    }
+
+    /* Поверхности разделов */
+    .surface-garnet {
+      position: relative;
+      background-color: var(--garnet);
+      background-image: var(--wallpaper-garnet);
+      background-size: 76px 76px;
+      color: var(--pink);
+    }
+    .surface-pink {
+      position: relative;
+      background-color: var(--pink);
+      background-image: var(--wallpaper-pink);
+      background-size: 68px 68px;
+      color: var(--garnet);
+    }
+
+    /* Кружевные угловые вставки */
+    .corner-lace {
+      position: absolute;
+      width: clamp(92px, 14vw, 178px);
+      height: clamp(92px, 14vw, 178px);
+      background-repeat: no-repeat;
+      background-size: contain;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .corner-lace.blush { background-image: var(--corner-lace-blush); }
+    .corner-lace.garnet { background-image: var(--corner-lace-garnet); }
+    .corner-lace.tl { top: 0; left: 0; }
+    .corner-lace.tr { top: 0; right: 0; transform: scaleX(-1); }
+    .corner-lace.bl { bottom: 0; left: 0; transform: scaleY(-1); }
+    .corner-lace.br { bottom: 0; right: 0; transform: scale(-1, -1); }
+
+    /* ======================================================================
+       ШАПКА САЙТА (с мини-кружевом снизу)
+    ====================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: var(--garnet);
+      border-bottom: 1px solid rgba(237, 155, 189, 0.25);
+    }
+    .site-header::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -10px;
+      height: 10px;
+      background-image: var(--lace-mini-bottom);
+      background-repeat: repeat-x;
+      background-size: 32px 10px;
+      pointer-events: none;
+      opacity: 0.96;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 70px;
+    }
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--blush);
+      white-space: nowrap;
+    }
+    .brand-link .bow-mark {
+      width: 30px;
+      height: 20px;
+      color: var(--pink);
+      flex-shrink: 0;
+    }
+    .brand-name {
+      font-family: var(--font-script);
+      font-size: clamp(1.75rem, 3vw, 2.2rem);
+      line-height: 1;
+      padding-top: 4px;
+    }
+
+    .nav-desktop {
+      display: none;
+      align-items: center;
+      gap: 18px;
+    }
+    .nav-desktop a {
+      font-family: var(--font-editorial);
+      font-style: italic;
+      font-size: 1.06rem;
+      color: var(--pink-soft);
+      position: relative;
+      padding: 6px 2px;
+      transition: color 0.25s ease;
+    }
+    .nav-desktop a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 2px;
+      height: 1px;
+      border-bottom: 1.5px dotted var(--pink);
+      transform: scaleX(0);
+      transition: transform 0.28s ease;
+    }
+    .nav-desktop a:hover {
+      color: var(--blush);
+    }
+    .nav-desktop a:hover::after {
+      transform: scaleX(1);
+    }
+    .nav-diamond {
+      font-size: 0.55rem;
+      color: var(--pink);
+      opacity: 0.7;
+      user-select: none;
+    }
+
+    .header-cta {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 18px;
+      background-color: var(--pink);
+      color: var(--garnet);
+      font-family: var(--font-editorial);
+      font-style: italic;
+      font-weight: 600;
+      font-size: 0.98rem;
+      border: 1.5px solid var(--blush);
+      box-shadow: inset 0 0 0 2px var(--garnet);
+      transition: transform 0.22s ease, background-color 0.22s ease;
+    }
+    .header-cta:hover {
+      background-color: var(--blush);
+      transform: translateY(-2px);
+    }
+
+    /* Мобильный бургер */
+    .burger-btn {
+      display: inline-flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--pink);
+      background-color: var(--garnet-deep);
+      color: var(--pink);
+    }
+    .burger-btn span {
+      width: 20px;
+      height: 1.5px;
+      background-color: var(--pink);
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+    .burger-btn[aria-expanded="true"] span:nth-child(1) {
+      transform: translateY(6.5px) rotate(45deg);
+    }
+    .burger-btn[aria-expanded="true"] span:nth-child(2) {
+      opacity: 0;
+    }
+    .burger-btn[aria-expanded="true"] span:nth-child(3) {
+      transform: translateY(-6.5px) rotate(-45deg);
+    }
+
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 20px 20px 26px;
+      background-color: var(--garnet-deep);
+      border-top: 1px dashed rgba(237, 155, 189, 0.45);
+      border-bottom: 2px solid var(--pink);
+    }
+    .mobile-drawer.open {
+      display: flex;
+    }
+    .mobile-drawer a {
+      width: 100%;
+      max-width: 280px;
+      text-align: center;
+      padding: 12px 10px;
+      font-family: var(--font-editorial);
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--blush);
+      border-bottom: 1px dotted rgba(237, 155, 189, 0.35);
+    }
+    .mobile-drawer .drawer-cta {
+      margin-top: 12px;
+      border: 1.5px solid var(--blush);
+      background-color: var(--pink);
+      color: var(--garnet);
+      font-weight: 600;
+      box-shadow: inset 0 0 0 2px var(--garnet);
+    }
+
+    @media (min-width: 860px) {
+      .nav-desktop { display: flex; }
+      .header-cta { display: inline-flex; }
+      .burger-btn { display: none; }
+      .mobile-drawer { display: none !important; }
+    }
+
+    /* ======================================================================
+       Винтажные кнопки-билетики (БЕЗ круглых SaaS-пилюль)
+    ====================================================================== */
+    .btn-ticket {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 48px;
+      padding: 12px 26px;
+      font-family: var(--font-editorial);
+      font-style: italic;
+      font-weight: 600;
+      font-size: 1.06rem;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.24s ease, background-color 0.24s ease, color 0.24s ease, box-shadow 0.24s ease;
+      text-align: center;
+    }
+    .btn-ticket:hover {
+      transform: translateY(-2px);
+    }
+    .btn-ticket:active {
+      transform: translateY(0);
+    }
+    .btn-pink {
+      background-color: var(--pink);
+      color: var(--garnet);
+      border: 1.5px solid var(--blush);
+      outline: 1px solid var(--pink);
+      outline-offset: 3px;
+      box-shadow: inset 0 0 0 2px var(--garnet), 0 8px 20px rgba(24, 2, 6, 0.42);
+    }
+    .btn-pink:hover {
+      background-color: var(--blush);
+      outline-color: var(--blush);
+    }
+    .btn-outline-blush {
+      background-color: transparent;
+      color: var(--blush);
+      border: 1.5px solid var(--pink);
+      outline: 1px dashed rgba(252, 235, 242, 0.45);
+      outline-offset: 3px;
+    }
+    .btn-outline-blush:hover {
+      background-color: var(--garnet-soft);
+      color: var(--blush);
+    }
+    .btn-garnet {
+      background-color: var(--garnet);
+      color: var(--blush);
+      border: 1.5px solid var(--pink);
+      outline: 1px solid var(--garnet);
+      outline-offset: 3px;
+      box-shadow: inset 0 0 0 2px var(--blush), 0 8px 18px rgba(80, 7, 17, 0.24);
+    }
+    .btn-garnet:hover {
+      background-color: var(--garnet-soft);
+    }
+    .btn-outline-garnet {
+      background-color: var(--blush);
+      color: var(--garnet);
+      border: 1.5px solid var(--garnet);
+      outline: 1px dashed rgba(80, 7, 17, 0.45);
+      outline-offset: 3px;
+    }
+    .btn-outline-garnet:hover {
+      background-color: var(--pink-soft);
+    }
+
+    /* ======================================================================
+       СЕКЦИЯ 1: HERO — Винтажный овальный медальон с бантом и завитками
+    ====================================================================== */
+    .hero {
+      min-height: calc(100dvh - 70px);
+      display: flex;
+      align-items: center;
+      padding: clamp(46px, 7vw, 82px) 0 clamp(54px, 7vw, 84px);
+    }
+    .hero-frame-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    /* Декоративные боковые завитки */
+    .hero-swirl-top {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 18px;
+      color: var(--pink);
+      font-family: var(--font-type);
+      font-size: clamp(0.68rem, 1.8vw, 0.78rem);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--pink-soft);
+    }
+    .hero-swirl-top::before,
+    .hero-swirl-top::after {
+      content: '';
+      width: clamp(24px, 6vw, 66px);
+      height: 1px;
+      border-bottom: 1.5px dotted var(--pink);
+    }
+
+    /* Кружевной овальный медальон (референс 1 × палитра 2) */
+    .hero-medallion-outer {
+      position: relative;
+      width: 100%;
+      max-width: 780px;
+      padding: 12px;
+      border-radius: 38px;
+      border: 1.5px solid rgba(252, 235, 242, 0.55);
+      background-color: var(--garnet-deep);
+      box-shadow: 0 24px 60px rgba(20, 1, 5, 0.55);
+    }
+    .hero-medallion-bow {
+      position: absolute;
+      top: -36px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: clamp(104px, 18vw, 146px);
+      height: auto;
+      z-index: 6;
+      filter: drop-shadow(0 8px 14px rgba(24, 2, 6, 0.55));
+    }
+    .hero-butterfly {
+      position: absolute;
+      width: clamp(46px, 8vw, 72px);
+      height: auto;
+      z-index: 6;
+      color: var(--blush);
+      pointer-events: none;
+      filter: drop-shadow(0 4px 10px rgba(24, 2, 6, 0.45));
+    }
+    .hero-butterfly.left {
+      top: 12%;
+      left: -18px;
+      transform: rotate(-18deg);
+    }
+    .hero-butterfly.right {
+      bottom: 14%;
+      right: -16px;
+      transform: rotate(16deg) scaleX(-1);
+      color: var(--pink);
+    }
+    .hero-medallion {
+      position: relative;
+      background-color: var(--pink);
+      background-image: var(--wallpaper-pink);
+      background-size: 56px 56px;
+      color: var(--garnet);
+      border-radius: 28px;
+      border: 3px solid var(--blush);
+      box-shadow: inset 0 0 0 2px var(--garnet), inset 0 0 0 8px var(--pink), inset 0 0 0 9.5px rgba(80, 7, 17, 0.38);
+      padding: clamp(48px, 7vw, 68px) clamp(20px, 5vw, 56px) clamp(38px, 6vw, 56px);
+      overflow: hidden;
+    }
+    /* Маленькие фестоны по углам внутри медальона */
+    .medallion-curl {
+      position: absolute;
+      width: 58px;
+      height: 58px;
+      color: var(--blush);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+    .medallion-curl.tl { top: 14px; left: 14px; }
+    .medallion-curl.tr { top: 14px; right: 14px; transform: scaleX(-1); }
+    .medallion-curl.bl { bottom: 14px; left: 14px; transform: scaleY(-1); }
+    .medallion-curl.br { bottom: 14px; right: 14px; transform: scale(-1, -1); }
+
+    .hero-eyebrow {
+      font-family: var(--font-type);
+      font-size: clamp(0.68rem, 1.8vw, 0.78rem);
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--garnet-ink);
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-title {
+      position: relative;
+      z-index: 2;
+      color: var(--garnet);
+      margin-bottom: 16px;
+    }
+    .hero-title .hero-script-line {
+      display: block;
+      font-family: var(--font-script);
+      font-size: clamp(2.8rem, 8.2vw, 5.2rem);
+      line-height: 0.95;
+      color: var(--garnet);
+      text-shadow: 0 2px 0 rgba(252, 235, 242, 0.95), 0 0 18px rgba(252, 235, 242, 0.6);
+      margin-bottom: 4px;
+    }
+    .hero-title .hero-serif-line {
+      display: block;
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 4.4vw, 3.05rem);
+      line-height: 1.08;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .hero-title .hero-sub-italic {
+      display: block;
+      font-family: var(--font-editorial);
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(1.25rem, 2.8vw, 1.85rem);
+      color: var(--garnet);
+      margin-top: 6px;
+    }
+    .hero-divider-ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 14px auto 16px;
+      max-width: 280px;
+      color: var(--garnet);
+    }
+    .hero-divider-ornament::before,
+    .hero-divider-ornament::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background-color: var(--garnet);
+      opacity: 0.45;
+    }
+    .hero-subtitle {
+      position: relative;
+      z-index: 2;
+      max-width: 540px;
+      margin: 0 auto;
+      font-family: var(--font-editorial);
+      font-size: clamp(1rem, 1.8vw, 1.12rem);
+      line-height: 1.62;
+      color: var(--garnet);
+    }
+
+    @media (min-width: 720px) {
+      .hero-medallion-outer {
+        border-radius: 50% / 44%;
+        padding: 15px;
+      }
+      .hero-medallion {
+        border-radius: 50% / 44%;
+        padding: 66px 76px 56px;
+      }
+      .medallion-curl { display: none; }
+      .hero-butterfly.left { left: -34px; }
+      .hero-butterfly.right { right: -30px; }
+    }
+
+    /* Кнопки и факты под медальоном */
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 18px 22px;
+      margin-top: 34px;
+    }
+
+    .hero-stamps {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      width: 100%;
+      max-width: 820px;
+      margin-top: 38px;
+      padding-top: 22px;
+      border-top: 1px dashed rgba(237, 155, 189, 0.45);
+    }
+    @media (min-width: 680px) {
+      .hero-stamps {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0;
+      }
+      .hero-stamp + .hero-stamp {
+        border-left: 1px dashed rgba(237, 155, 189, 0.45);
+      }
+    }
+    .hero-stamp {
+      padding: 6px 14px;
+      text-align: center;
+    }
+    .hero-stamp strong {
+      display: block;
+      font-family: var(--font-script);
+      font-size: 1.75rem;
+      font-weight: 400;
+      color: var(--blush);
+      line-height: 1.1;
+    }
+    .hero-stamp span {
+      display: block;
+      font-family: var(--font-type);
+      font-size: 0.72rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--pink);
+      margin-top: 3px;
+    }
+
+    /* ======================================================================
+       ЗАГОЛОВКИ СЕКЦИЙ (Скрипт + Сериф + Бантик)
+    ====================================================================== */
+    .section-pad {
+      padding: clamp(66px, 8.5vw, 108px) 0;
+    }
+    .sec-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto clamp(36px, 5vw, 56px);
+      position: relative;
+      z-index: 2;
+    }
+    .sec-bow {
+      width: 58px;
+      height: auto;
+      margin: 0 auto 8px;
+    }
+    .sec-script {
+      display: block;
+      font-family: var(--font-script);
+      font-size: clamp(2.1rem, 4.8vw, 3.25rem);
+      line-height: 1.05;
+      margin-bottom: 2px;
+    }
+    .sec-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 4vw, 2.75rem);
+      line-height: 1.12;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .sec-desc {
+      margin-top: 12px;
+      font-family: var(--font-editorial);
+      font-style: italic;
+      font-size: clamp(1.02rem, 1.7vw, 1.15rem);
+      line-height: 1.55;
+    }
+    .surface-pink .sec-script {
+      color: var(--garnet);
+      text-shadow: 0 1px 0 var(--blush);
+    }
+    .surface-pink .sec-title { color: var(--garnet); }
+    .surface-pink .sec-desc { color: var(--garnet-ink); }
+    .surface-garnet .sec-script { color: var(--pink); }
+    .surface-garnet .sec-title { color: var(--blush); }
+    .surface-garnet .sec-desc { color: var(--pink-soft); }
+
+    /* ======================================================================
+       СЕКЦИЯ 2: ЧТО Я ДЕЛАЮ (Альбомные карточки на Cotton candy)
+    ====================================================================== */
+    .welcome-note {
+      max-width: 720px;
+      margin: -18px auto clamp(38px, 5vw, 54px);
+      text-align: center;
+      font-family: var(--font-editorial);
+      font-size: clamp(1.04rem, 1.7vw, 1.18rem);
+      color: var(--garnet);
+      padding: 18px 24px;
+      background-color: var(--blush);
+      border: 1.5px solid var(--garnet);
+      box-shadow: inset 0 0 0 4px var(--blush), inset 0 0 0 5px rgba(80, 7, 17, 0.32), 6px 6px 0 var(--garnet);
+      position: relative;
+      z-index: 2;
+    }
+
+    .scrap-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      margin-bottom: clamp(46px, 6vw, 68px);
+    }
+    @media (min-width: 820px) {
+      .scrap-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px;
+        align-items: stretch;
+      }
+    }
+
+    .paper-card {
+      position: relative;
+      background-color: var(--blush);
+      color: var(--garnet);
+      padding: 40px 24px 28px;
+      border: 1.5px solid var(--garnet);
+      box-shadow:
+        inset 0 0 0 5px var(--blush),
+        inset 0 0 0 6.5px rgba(80, 7, 17, 0.28),
+        0 12px 26px rgba(80, 7, 17, 0.14);
+      transition: transform 0.32s ease, box-shadow 0.32s ease;
+    }
+    .paper-card .card-bow-pin {
+      position: absolute;
+      top: -17px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 58px;
+      height: auto;
+      z-index: 3;
+      filter: drop-shadow(0 3px 5px rgba(80, 7, 17, 0.22));
+    }
+    .paper-card:hover {
+      transform: translateY(-4px) rotate(0deg) !important;
+      box-shadow:
+        inset 0 0 0 5px var(--blush),
+        inset 0 0 0 6.5px var(--garnet),
+        0 18px 34px rgba(80, 7, 17, 0.22);
+    }
+    @media (min-width: 820px) {
+      .scrap-grid .paper-card:nth-child(1) { transform: rotate(-1.2deg); }
+      .scrap-grid .paper-card:nth-child(2) { transform: rotate(0.9deg) translateY(8px); }
+      .scrap-grid .paper-card:nth-child(3) { transform: rotate(-0.8deg); }
+    }
+
+    .card-num {
+      font-family: var(--font-type);
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      color: var(--garnet-ink);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-num::after {
+      content: '';
+      flex: 1;
+      border-bottom: 1px dotted rgba(80, 7, 17, 0.4);
+    }
+    .paper-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.52rem;
+      line-height: 1.2;
+      color: var(--garnet);
+      margin-bottom: 12px;
+    }
+    .paper-card p {
+      font-family: var(--font-editorial);
+      font-size: 0.99rem;
+      line-height: 1.62;
+      color: var(--garnet);
+    }
+    .paper-card .tiny-tag {
+      display: inline-block;
+      margin-top: 16px;
+      font-family: var(--font-type);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--garnet);
+      padding: 4px 10px;
+      background-color: var(--pink-soft);
+      border: 1px solid var(--garnet);
+    }
+
+    /* Открытая лента «Почему со мной комфортно» */
+    .comfort-band {
+      border-top: 2px solid var(--garnet);
+      border-bottom: 2px solid var(--garnet);
+      padding: 6px 0;
+    }
+    .comfort-inner {
+      border-top: 1px dashed rgba(80, 7, 17, 0.55);
+      border-bottom: 1px dashed rgba(80, 7, 17, 0.55);
+      padding: clamp(24px, 4vw, 38px) 0;
+    }
+    .comfort-label {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+    .comfort-label .script {
+      font-size: clamp(2rem, 4vw, 2.7rem);
+      color: var(--garnet);
+    }
+    .comfort-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    @media (min-width: 780px) {
+      .comfort-row {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0;
+      }
+      .comfort-item + .comfort-item {
+        border-left: 1px dashed rgba(80, 7, 17, 0.45);
+      }
+    }
+    .comfort-item {
+      padding: 4px clamp(14px, 2.6vw, 28px);
+      text-align: center;
+    }
+    .comfort-item .mark {
+      font-family: var(--font-type);
+      font-size: 0.8rem;
+      color: var(--garnet-ink);
+      display: inline-block;
+      margin-bottom: 8px;
+      padding: 2px 9px;
+      border: 1px solid rgba(80, 7, 17, 0.45);
+      background-color: var(--blush);
+    }
+    .comfort-item h4 {
+      font-family: var(--font-display);
+      font-size: 1.32rem;
+      color: var(--garnet);
+      margin-bottom: 8px;
+    }
+    .comfort-item p {
+      font-family: var(--font-editorial);
+      font-size: 0.97rem;
+      color: var(--garnet);
+      line-height: 1.58;
+    }
+
+    /* ======================================================================
+       СЕКЦИЯ 3: ЖИВЫЕ КЕЙСЫ — Винтажный коллаж / Moodboard на Garnet
+    ====================================================================== */
+    .filter-tickets {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 12px;
+      margin-bottom: clamp(34px, 4.5vw, 52px);
+    }
+    .filter-btn {
+      min-height: 44px;
+      padding: 8px 20px;
+      font-family: var(--font-editorial);
+      font-style: italic;
+      font-size: 1.02rem;
+      color: var(--pink-soft);
+      border: 1px solid rgba(237, 155, 189, 0.55);
+      background-color: var(--garnet-deep);
+      transition: all 0.22s ease;
+    }
+    .filter-btn:hover {
+      border-color: var(--blush);
+      color: var(--blush);
+    }
+    .filter-btn.active {
+      background-color: var(--pink);
+      color: var(--garnet);
+      font-weight: 600;
+      border-color: var(--blush);
+      box-shadow: inset 0 0 0 2px var(--garnet), 4px 4px 0 rgba(252, 235, 242, 0.35);
+    }
+
+    .collage-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 38px;
+    }
+    @media (min-width: 860px) {
+      .collage-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+        align-items: start;
+      }
+      .collage-grid.filtered-single {
+        grid-template-columns: minmax(0, 440px);
+        justify-content: center;
+      }
+    }
+
+    .case-card {
+      position: relative;
+      background-color: var(--blush);
+      color: var(--garnet);
+      padding: 14px 14px 24px;
+      border: 2px solid var(--pink);
+      box-shadow:
+        inset 0 0 0 1px var(--garnet),
+        0 18px 36px rgba(18, 1, 5, 0.52);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .case-card .case-bow {
+      position: absolute;
+      top: -19px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 66px;
+      height: auto;
+      z-index: 4;
+      filter: drop-shadow(0 4px 8px rgba(18, 1, 5, 0.45));
+    }
+    @media (min-width: 860px) {
+      .case-card:nth-child(1) { transform: rotate(-1.7deg); }
+      .case-card:nth-child(2) { transform: rotate(1.4deg) translateY(18px); }
+      .case-card:nth-child(3) { transform: rotate(-1.1deg); }
+      .collage-grid.filtered-single .case-card { transform: rotate(0deg); }
+    }
+    .case-card:hover {
+      transform: translateY(-6px) rotate(0deg) !important;
+      box-shadow:
+        inset 0 0 0 1px var(--garnet),
+        0 26px 46px rgba(14, 1, 4, 0.65);
+      z-index: 3;
+    }
+
+    /* Встроенный художественный мокап (пока не вставлен реальный скриншот) */
+    .case-preview {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      width: 100%;
+      overflow: hidden;
+      border: 1.5px solid var(--garnet);
+      background-color: var(--pink-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .case-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .mini-browser-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 10px;
+      font-family: var(--font-type);
+      font-size: 0.62rem;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid currentColor;
+      opacity: 0.85;
+    }
+    .mini-dots {
+      display: flex;
+      gap: 4px;
+    }
+    .mini-dots i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      border: 1px solid currentColor;
+      display: inline-block;
+    }
+    .mini-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 14px;
+      position: relative;
+    }
+    .mini-stage .mini-kicker {
+      font-family: var(--font-type);
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      opacity: 0.85;
+    }
+    .mini-stage .mini-brand {
+      font-family: var(--font-script);
+      font-size: 2.35rem;
+      line-height: 0.96;
+      margin-bottom: 6px;
+    }
+    .mini-stage .mini-sub {
+      font-family: var(--font-editorial);
+      font-style: italic;
+      font-size: 0.82rem;
+      max-width: 210px;
+    }
+    .mini-stage .mini-btn-mock {
+      margin-top: 12px;
+      padding: 4px 14px;
+      font-family: var(--font-type);
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid currentColor;
+    }
+
+    /* Индивидуальные темы превью-кейсов */
+    .theme-cake {
+      background-color: #FFF4F6;
+      background-image: radial-gradient(circle at 20% 20%, #FAD6E3 0%, transparent 45%), radial-gradient(circle at 82% 78%, #F4C3D5 0%, transparent 42%);
+      color: #6E1C2D;
+    }
+    .theme-bridal {
+      background-color: #F7EFEA;
+      background-image: radial-gradient(circle at 80% 18%, #E7D6CB 0%, transparent 48%), linear-gradient(180deg, #FBF6F2 0%, #EFE1D8 100%);
+      color: #4B2F28;
+    }
+    .theme-jewelry {
+      background-color: #2D0910;
+      background-image: radial-gradient(circle at 50% 42%, #500711 0%, #24040A 100%);
+      color: #F4C3D5;
+    }
+
+    .case-body {
+      padding: 18px 8px 0;
+    }
+    .case-meta-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-type);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--garnet-ink);
+      margin-bottom: 6px;
+    }
+    .case-title {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      line-height: 1.1;
+      color: var(--garnet);
+      margin-bottom: 8px;
+    }
+    .case-desc {
+      font-family: var(--font-editorial);
+      font-size: 0.96rem;
+      line-height: 1.56;
+      color: var(--garnet);
+      margin-bottom: 14px;
+    }
+    .case-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+    .case-tag {
+      font-family: var(--font-type);
+      font-size: 0.66rem;
+      padding: 3px 8px;
+      border: 1px dashed rgba(80, 7, 17, 0.55);
+      background-color: var(--pink-soft);
+      color: var(--garnet);
+    }
+    .case-demo-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      min-height: 44px;
+      padding: 9px 14px;
+      background-color: var(--garnet);
+      color: var(--blush);
+      font-family: var(--font-editorial);
+      font-style: italic;
+      font-size: 1rem;
+      border: 1px solid var(--garnet);
+      box-shadow: inset 0 0 0 2px var(--blush);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .case-demo-link:hover {
+      background-color: var(--pink);
+      color: var(--garnet);
+      box-shadow: inset 0 0 0 2px var(--garnet);
+    }
+
+    /* ======================================================================
+       СЕКЦИЯ 4: ИНТЕРАКТИВНЫЙ БЛАНК ПОДБОРА ФОРМАТА (на Cotton candy)
+    ====================================================================== */
+    .order-sheet {
+      position: relative;
+      background-color: var(--blush);
+      color: var(--garnet);
+      border: 2px solid var(--garnet);
+      box-shadow:
+        inset 0 0 0 6px var(--blush),
+        inset 0 0 0 7.5px rgba(80, 7, 17, 0.35),
+        10px 10px 0 var(--garnet);
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 900px) {
+      .order-sheet {
+        grid-template-columns: 1.25fr 0.9fr;
+      }
+    }
+    .sheet-left {
+      padding: clamp(26px, 4vw, 44px);
+    }
+    .sheet-step {
+      margin-bottom: 26px;
+    }
+    .sheet-step:last-child {
+      margin-bottom: 0;
+    }
+    .step-heading {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed rgba(80, 7, 17, 0.42);
+    }
+    .step-num {
+      font-family: var(--font-type);
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--garnet-ink);
+    }
+    .step-title {
+      font-family: var(--font-display);
+      font-size: 1.32rem;
+      color: var(--garnet);
+    }
+    .step-note {
+      margin-left: auto;
+      font-family: var(--font-editorial);
+      font-style: italic;
+      font-size: 0.85rem;
+      color: var(--garnet-ink);
+    }
+
+    .stamp-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+    .stamp-btn {
+      min-height: 44px;
+      padding: 8px 15px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-editorial);
+      font-style: italic;
+      font-size: 0.97rem;
+      color: var(--garnet);
+      background-color: #FFF7FA;
+      border: 1.2px solid rgba(80, 7, 17, 0.55);
+      transition: all 0.18s ease;
+    }
+    .stamp-btn::before {
+      content: '◇';
+      font-style: normal;
+      font-size: 0.78rem;
+      opacity: 0.7;
+    }
+    .stamp-btn:hover {
+      background-color: var(--pink-soft);
+      border-color: var(--garnet);
+    }
+    .stamp-btn.active {
+      background-color: var(--garnet);
+      color: var(--blush);
+      border-color: var(--garnet);
+      box-shadow: 3px 3px 0 var(--pink-deep);
+    }
+    .stamp-btn.active::before {
+      content: '✦';
+      color: var(--pink);
+      opacity: 1;
+    }
+    .stamp-btn .opt-meta {
+      font-family: var(--font-type);
+      font-style: normal;
+      font-size: 0.72rem;
+      opacity: 0.86;
+      margin-left: 2px;
+    }
+
+    /* Отрывной корешок-смета */
+    .sheet-right {
+      padding: clamp(26px, 4vw, 44px);
+      background-color: #F9DEEA;
+      border-top: 2px dashed var(--garnet);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      position: relative;
+    }
+    @media (min-width: 900px) {
+      .sheet-right {
+        border-top: none;
+        border-left: 2px dashed var(--garnet);
+      }
+    }
+    .receipt-header {
+      text-align: center;
+      border-bottom: 1px solid rgba(80, 7, 17, 0.35);
+      padding-bottom: 12px;
+    }
+    .receipt-header .script {
+      font-size: 2.2rem;
+      color: var(--garnet);
+      display: block;
+      line-height: 1;
+    }
+    .receipt-header .type {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--garnet-ink);
+    }
+    .receipt-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px dotted rgba(80, 7, 17, 0.45);
+    }
+    .receipt-stat span {
+      display: block;
+      font-family: var(--font-type);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--garnet-ink);
+      margin-bottom: 2px;
+    }
+    .receipt-stat strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: clamp(1.38rem, 2.5vw, 1.72rem);
+      color: var(--garnet);
+      line-height: 1.15;
+    }
+    .receipt-stat.term strong {
+      font-family: var(--font-type);
+      font-size: clamp(1.05rem, 1.9vw, 1.24rem);
+      padding-top: 4px;
+    }
+
+    .receipt-letter {
+      background-color: #FFF7FA;
+      background-image: var(--paper-lines);
+      border: 1px solid rgba(80, 7, 17, 0.38);
+      padding: 14px 16px;
+      font-family: var(--font-type);
+      font-size: 0.78rem;
+      line-height: 28px;
+      color: var(--garnet);
+      white-space: pre-line;
+      word-break: break-word;
+    }
+    .receipt-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .receipt-actions .btn-ticket {
+      width: 100%;
+    }
+    @keyframes pulseBorder {
+      0% { box-shadow: inset 0 0 0 6px var(--blush), inset 0 0 0 7.5px var(--garnet), 10px 10px 0 var(--garnet); }
+      50% { box-shadow: inset 0 0 0 6px var(--blush), inset 0 0 0 8.5px var(--pink-deep), 14px 14px 0 var(--garnet); }
+      100% { box-shadow: inset 0 0 0 6px var(--blush), inset 0 0 0 7.5px rgba(80, 7, 17, 0.35), 10px 10px 0 var(--garnet); }
+    }
+    .order-sheet.highlight-flash {
+      animation: pulseBorder 0.9s ease;
+    }
+
+    /* ======================================================================
+       СЕКЦИЯ 5: ПРАЙС — 3 винтажных приглашения на Garnet
+    ====================================================================== */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 38px;
+      align-items: stretch;
+    }
+    @media (min-width: 900px) {
+      .pricing-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+    }
+    .tier-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 40px 26px 28px;
+      background-color: var(--garnet-deep);
+      color: var(--pink);
+      border: 1.5px solid var(--pink);
+      box-shadow: inset 0 0 0 6px var(--garnet-deep), inset 0 0 0 7px rgba(237, 155, 189, 0.35);
+      transition: transform 0.28s ease;
+    }
+    .tier-card:hover {
+      transform: translateY(-4px);
+    }
+    .tier-card.featured {
+      background-color: var(--pink);
+      background-image: var(--wallpaper-pink);
+      background-size: 56px 56px;
+      color: var(--garnet);
+      border: 2.5px solid var(--blush);
+      box-shadow:
+        inset 0 0 0 6px var(--pink),
+        inset 0 0 0 7.5px var(--garnet),
+        0 20px 40px rgba(18, 1, 5, 0.5);
+    }
+    @media (min-width: 900px) {
+      .tier-card.featured {
+        transform: translateY(-10px);
+      }
+      .tier-card.featured:hover {
+        transform: translateY(-14px);
+      }
+    }
+    .tier-bow-top {
+      position: absolute;
+      top: -24px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 78px;
+      height: auto;
+      z-index: 3;
+      filter: drop-shadow(0 6px 10px rgba(18, 1, 5, 0.4));
+    }
+    .tier-seal {
+      display: inline-block;
+      align-self: center;
+      margin-bottom: 10px;
+      padding: 3px 12px;
+      background-color: var(--garnet);
+      color: var(--blush);
+      font-family: var(--font-type);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border: 1px solid var(--blush);
+    }
+    .tier-index {
+      font-family: var(--font-type);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-align: center;
+      opacity: 0.82;
+      margin-bottom: 6px;
+    }
+    .tier-name {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      line-height: 1.15;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    .tier-card:not(.featured) .tier-name { color: var(--blush); }
+    .tier-card.featured .tier-name { color: var(--garnet); }
+
+    .tier-price {
+      font-family: var(--font-display);
+      font-size: 2.3rem;
+      text-align: center;
+      line-height: 1.05;
+      margin-bottom: 4px;
+    }
+    .tier-card:not(.featured) .tier-price { color: var(--pink); }
+    .tier-card.featured .tier-price { color: var(--garnet); }
+
+    .tier-term {
+      font-family: var(--font-type);
+      font-size: 0.75rem;
+      text-align: center;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .tier-card:not(.featured) .tier-term { color: var(--pink-soft); }
+    .tier-card.featured .tier-term { color: var(--garnet-ink); }
+
+    .tier-desc {
+      text-align: center;
+      font-family: var(--font-editorial);
+      font-style: italic;
+      font-size: 0.96rem;
+      line-height: 1.48;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px dashed currentColor;
+    }
+    .tier-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 24px;
+      flex: 1;
+      font-family: var(--font-editorial);
+      font-size: 0.96rem;
+      line-height: 1.5;
+    }
+    .tier-list li {
+      position: relative;
+      padding-left: 20px;
+    }
+    .tier-list li::before {
+      content: '✦';
+      position: absolute;
+      left: 0;
+      top: 1px;
+      font-size: 0.78rem;
+      opacity: 0.9;
+    }
+    .tier-card .btn-ticket {
+      width: 100%;
+    }
+
+    /* Блок «Дополнительно» */
+    .addons-ribbon {
+      margin-top: 46px;
+      border: 1.5px solid var(--pink);
+      background-color: var(--garnet-deep);
+      padding: 26px clamp(18px, 4vw, 36px);
+      box-shadow: inset 0 0 0 5px var(--garnet-deep), inset 0 0 0 6px rgba(237, 155, 189, 0.35);
+    }
+    .addons-ribbon-head {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .addons-ribbon-head .script {
+      font-size: 2rem;
+      color: var(--pink);
+    }
+    .addons-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 780px) {
+      .addons-list {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+    }
+    .addon-item {
+      border-bottom: 1px dotted rgba(237, 155, 189, 0.45);
+      padding-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .addon-item .addon-name {
+      font-family: var(--font-editorial);
+      font-style: italic;
+      font-size: 0.98rem;
+      color: var(--blush);
+    }
+    .addon-item .addon-price {
+      font-family: var(--font-type);
+      font-size: 0.85rem;
+      color: var(--pink);
+    }
+
+    /* ======================================================================
+       СЕКЦИЯ 6: УСЛОВИЯ — Винтажная памятка-письмо на Cotton candy
+    ====================================================================== */
+    .letter-card {
+      position: relative;
+      max-width: 820px;
+      margin: 0 auto;
+      background-color: var(--blush);
+      color: var(--garnet);
+      padding: clamp(34px, 5vw, 56px) clamp(22px, 5vw, 56px);
+      border: 2px solid var(--garnet);
+      box-shadow:
+        inset 0 0 0 6px var(--blush),
+        inset 0 0 0 7.5px rgba(80, 7, 17, 0.35),
+        8px 8px 0 var(--garnet);
+    }
+    .letter-card .letter-butterfly {
+      position: absolute;
+      top: -24px;
+      right: 26px;
+      width: 56px;
+      color: var(--garnet);
+      transform: rotate(14deg);
+    }
+    .terms-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .term-row {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 14px;
+      align-items: start;
+      padding: 18px 0;
+      border-bottom: 1px dashed rgba(80, 7, 17, 0.4);
+    }
+    .term-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .term-num {
+      font-family: var(--font-script);
+      font-size: 2.15rem;
+      line-height: 0.9;
+      color: var(--garnet);
+      text-align: center;
+    }
+    .term-text {
+      font-family: var(--font-editorial);
+      font-size: clamp(0.98rem, 1.6vw, 1.08rem);
+      line-height: 1.58;
+      color: var(--garnet);
+    }
+
+    /* ======================================================================
+       СЕКЦИЯ 7: ФИНАЛЬНОЕ ПРИГЛАШЕНИЕ («Thank You» карта с референса 1) + ФУТЕР
+    ====================================================================== */
+    .final-invite {
+      position: relative;
+      max-width: 780px;
+      margin: 0 auto;
+      text-align: center;
+      background-color: var(--pink);
+      background-image: var(--wallpaper-pink);
+      background-size: 56px 56px;
+      color: var(--garnet);
+      padding: clamp(54px, 7vw, 76px) clamp(24px, 6vw, 62px) clamp(42px, 6vw, 56px);
+      border: 3px solid var(--blush);
+      box-shadow:
+        inset 0 0 0 2px var(--garnet),
+        inset 0 0 0 10px var(--pink),
+        inset 0 0 0 11.5px rgba(80, 7, 17, 0.4),
+        0 26px 54px rgba(14, 1, 4, 0.58);
+    }
+    .final-invite .invite-bow {
+      position: absolute;
+      top: -34px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: clamp(104px, 16vw, 134px);
+      height: auto;
+      filter: drop-shadow(0 8px 14px rgba(18, 1, 5, 0.5));
+    }
+    .final-invite .script {
+      display: block;
+      font-size: clamp(2.6rem, 6.8vw, 4.4rem);
+      color: var(--garnet);
+      text-shadow: 0 2px 0 var(--blush);
+      line-height: 0.96;
+      margin-bottom: 10px;
+    }
+    .final-invite h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 3vw, 2rem);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--garnet);
+      margin-bottom: 12px;
+    }
+    .final-invite p {
+      max-width: 480px;
+      margin: 0 auto 28px;
+      font-family: var(--font-editorial);
+      font-style: italic;
+      font-size: clamp(1rem, 1.8vw, 1.14rem);
+      color: var(--garnet);
+    }
+    .final-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    @media (min-width: 560px) {
+      .final-actions {
+        flex-direction: row;
+        justify-content: center;
+      }
+    }
+    .extra-socials {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 22px;
+      font-family: var(--font-type);
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+    }
+    .extra-socials a {
+      padding: 4px 10px;
+      border-bottom: 1px dashed var(--garnet);
+      color: var(--garnet);
+    }
+
+    .site-footer {
+      text-align: center;
+      margin-top: 52px;
+      padding-top: 22px;
+      border-top: 1px dashed rgba(237, 155, 189, 0.4);
+      font-family: var(--font-type);
+      font-size: 0.74rem;
+      letter-spacing: 0.06em;
+      color: var(--pink-soft);
+    }
+    .site-footer .footer-script {
+      display: block;
+      font-family: var(--font-script);
+      font-size: 1.9rem;
+      color: var(--blush);
+      margin-bottom: 4px;
+      letter-spacing: 0;
+    }
+
+    /* Уведомление-тост */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 130%);
+      z-index: 120;
+      padding: 12px 22px;
+      background-color: var(--blush);
+      color: var(--garnet);
+      border: 2px solid var(--garnet);
+      box-shadow: inset 0 0 0 3px var(--pink), 0 12px 28px rgba(18, 1, 5, 0.45);
+      font-family: var(--font-editorial);
+      font-style: italic;
+      font-weight: 600;
+      font-size: 0.96rem;
+      text-align: center;
+      max-width: calc(100vw - 32px);
+      transition: transform 0.3s ease;
+    }
+    .toast.show {
+      transform: translate(-50%, 0);
+    }
+
+    /* Плавное появление при скролле */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Векторный спрайт винтажных элементов (банты, бабочка, уголки) -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <defs>
+      <!-- Объёмный сатиновый бант (светлый/розовый на бордовом) -->
+      <symbol id="bow-pink" viewBox="0 0 140 84">
+        <path d="M62 34 C46 50, 30 62, 16 78 C24 76, 30 78, 36 80 C44 64, 56 50, 66 39 Z" fill="#ED9BBD" stroke="#500711" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M78 34 C94 50, 110 62, 124 78 C116 76, 110 78, 104 80 C96 64, 84 50, 74 39 Z" fill="#ED9BBD" stroke="#500711" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M65 28 C44 4, 8 4, 10 29 C11 45, 38 43, 64 33 Z" fill="#F5C3D7" stroke="#500711" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M75 28 C96 4, 132 4, 130 29 C129 45, 102 43, 76 33 Z" fill="#F5C3D7" stroke="#500711" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M22 25 C28 17, 46 21, 56 29" fill="none" stroke="#FCEBF2" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M118 25 C112 17, 94 21, 84 29" fill="none" stroke="#FCEBF2" stroke-width="2.2" stroke-linecap="round"/>
+        <rect x="61" y="21" width="18" height="17" rx="6" fill="#FCEBF2" stroke="#500711" stroke-width="2.2"/>
+        <path d="M64 26 H76" stroke="#ED9BBD" stroke-width="2" stroke-linecap="round"/>
+      </symbol>
+
+      <!-- Тёмный гранатовый бант (на кремовых карточках) -->
+      <symbol id="bow-garnet" viewBox="0 0 140 84">
+        <path d="M62 34 C46 50, 30 62, 16 78 C24 76, 30 78, 36 80 C44 64, 56 50, 66 39 Z" fill="#500711" stroke="#FCEBF2" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M78 34 C94 50, 110 62, 124 78 C116 76, 110 78, 104 80 C96 64, 84 50, 74 39 Z" fill="#500711" stroke="#FCEBF2" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M65 28 C44 4, 8 4, 10 29 C11 45, 38 43, 64 33 Z" fill="#680E1B" stroke="#FCEBF2" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M75 28 C96 4, 132 4, 130 29 C129 45, 102 43, 76 33 Z" fill="#680E1B" stroke="#FCEBF2" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M23 25 C30 18, 46 21, 56 29" fill="none" stroke="#ED9BBD" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M117 25 C110 18, 94 21, 84 29" fill="none" stroke="#ED9BBD" stroke-width="1.8" stroke-linecap="round"/>
+        <rect x="61" y="21" width="18" height="17" rx="6" fill="#ED9BBD" stroke="#500711" stroke-width="2"/>
+      </symbol>
+
+      <!-- Изящная винтажная бабочка -->
+      <symbol id="butterfly-art" viewBox="0 0 88 72">
+        <path d="M44 31 C40 16, 46 8, 52 5 M44 31 C48 16, 42 8, 36 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M43 32 C28 10, 4 12, 8 33 C11 47, 29 43, 42 38 Z" fill="currentColor" opacity="0.92"/>
+        <path d="M45 32 C60 10, 84 12, 80 33 C77 47, 59 43, 46 38 Z" fill="currentColor" opacity="0.92"/>
+        <path d="M42 39 C26 42, 16 58, 28 65 C38 70, 42 54, 43 44 Z" fill="currentColor" opacity="0.82"/>
+        <path d="M46 39 C62 42, 72 58, 60 65 C50 70, 46 54, 45 44 Z" fill="currentColor" opacity="0.82"/>
+        <ellipse cx="44" cy="40" rx="2.6" ry="12" fill="#500711"/>
+        <circle cx="24" cy="28" r="3" fill="#500711" opacity="0.45"/>
+        <circle cx="64" cy="28" r="3" fill="#500711" opacity="0.45"/>
+      </symbol>
+
+      <!-- Тонкий винтажный уголок для мобильного медальона -->
+      <symbol id="curl-corner" viewBox="0 0 64 64">
+        <path d="M4 58 C4 26, 26 4, 58 4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M12 46 C12 24, 24 12, 46 12" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3"/>
+        <circle cx="14" cy="14" r="3" fill="currentColor"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ========================== ШАПКА ========================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-link" aria-label="Наверх">
+        <svg class="bow-mark" viewBox="0 0 140 84" aria-hidden="true"><use href="#bow-pink"/></svg>
+        <span class="brand-name" data-brand>LovelyLooking</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Навигация по сайту">
+        <a href="#cases">Кейсы</a>
+        <span class="nav-diamond" aria-hidden="true">✦</span>
+        <a href="#calculator">Подбор</a>
+        <span class="nav-diamond" aria-hidden="true">✦</span>
+        <a href="#pricing">Прайс</a>
+        <span class="nav-diamond" aria-hidden="true">✦</span>
+        <a href="#terms">Условия</a>
+      </nav>
+
+      <a href="#contact" class="header-cta">Обсудить ↗</a>
+
+      <button type="button" class="burger-btn" id="burgerBtn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Открыть меню">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <nav class="mobile-drawer" id="mobileDrawer" aria-label="Мобильное меню">
+      <a href="#services">Что я делаю</a>
+      <a href="#cases">Живые кейсы</a>
+      <a href="#calculator">Подбор формата</a>
+      <a href="#pricing">Прайс</a>
+      <a href="#terms">Условия работы</a>
+      <a href="#contact" class="drawer-cta">Обсудить проект ↗</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- ========================== ЭКРАН 1: HERO ========================== -->
+    <section class="surface-garnet hero">
+      <div class="corner-lace blush tl" aria-hidden="true"></div>
+      <div class="corner-lace blush tr" aria-hidden="true"></div>
+      <div class="corner-lace blush bl" aria-hidden="true"></div>
+      <div class="corner-lace blush br" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="hero-frame-wrap reveal visible">
+          <div class="hero-swirl-top">Запуск от 3–5 дней · 0 <span class="rub">₽</span>/мес за хостинг</div>
+
+          <div class="hero-medallion-outer">
+            <svg class="hero-medallion-bow" viewBox="0 0 140 84" aria-hidden="true"><use href="#bow-pink"/></svg>
+            <svg class="hero-butterfly left" viewBox="0 0 88 72" aria-hidden="true"><use href="#butterfly-art"/></svg>
+            <svg class="hero-butterfly right" viewBox="0 0 88 72" aria-hidden="true"><use href="#butterfly-art"/></svg>
+
+            <div class="hero-medallion">
+              <svg class="medallion-curl tl" viewBox="0 0 64 64" aria-hidden="true"><use href="#curl-corner"/></svg>
+              <svg class="medallion-curl tr" viewBox="0 0 64 64" aria-hidden="true"><use href="#curl-corner"/></svg>
+              <svg class="medallion-curl bl" viewBox="0 0 64 64" aria-hidden="true"><use href="#curl-corner"/></svg>
+              <svg class="medallion-curl br" viewBox="0 0 64 64" aria-hidden="true"><use href="#curl-corner"/></svg>
+
+              <p class="hero-eyebrow">« Дизайн-ателье для малого бизнеса »</p>
+
+              <h1 class="hero-title">
+                <span class="hero-script-line">Влюбляют</span>
+                <span class="hero-serif-line">Эстетичные сайты</span>
+                <span class="hero-sub-italic">с первой секунды — с интерактивом и заявками</span>
+              </h1>
+
+              <div class="hero-divider-ornament" aria-hidden="true">✦</div>
+
+              <p class="hero-subtitle">
+                Чтобы ваш сайт не просто <span class="ed-italic">«висел в интернете»</span>, а выделял бренд среди конкурентов и аккуратно приводил заявки прямо вам в мессенджер.
+              </p>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#cases" class="btn-ticket btn-pink">Смотреть живые кейсы →</a>
+            <a href="#calculator" class="btn-ticket btn-outline-blush">Рассчитать формат</a>
+          </div>
+
+          <div class="hero-stamps">
+            <div class="hero-stamp">
+              <strong>80% с телефона</strong>
+              <span>идеальная мобильная версия</span>
+            </div>
+            <div class="hero-stamp">
+              <strong>В Telegram</strong>
+              <span>готовый заказ прилетает сразу</span>
+            </div>
+            <div class="hero-stamp">
+              <strong>0 <span class="rub">₽</span> / месяц</strong>
+              <span>бесплатный хостинг навсегда</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="lace-divider to-pink" aria-hidden="true"></div>
+
+    <!-- ========================== ЭКРАН 2: ЧТО Я ДЕЛАЮ ========================== -->
+    <section id="services" class="surface-pink section-pad">
+      <div class="corner-lace garnet tl" aria-hidden="true"></div>
+      <div class="corner-lace garnet tr" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="sec-head reveal">
+          <svg class="sec-bow" viewBox="0 0 140 84" aria-hidden="true"><use href="#bow-garnet"/></svg>
+          <span class="sec-script">Привет!</span>
+          <h2 class="sec-title">Что я создаю</h2>
+          <p class="sec-desc">Работаю с частными мастерами, студиями, кофейнями, экспертами и локальными брендами</p>
+        </div>
+
+        <div class="welcome-note reveal">
+          Моя цель — чтобы ваш проект не затерялся в безликих ссылках, а <span class="ed-italic">влюблял в продукт</span>, передавал характер бренда и превращал гостей в клиентов.
+        </div>
+
+        <div class="scrap-grid">
+          <article class="paper-card reveal">
+            <svg class="card-bow-pin" viewBox="0 0 140 84" aria-hidden="true"><use href="#bow-garnet"/></svg>
+            <div class="card-num">№ 01</div>
+            <h3>Сайты-визитки и лендинги</h3>
+            <p>Для студий, бьюти-мастеров, кофеен, экспертов и локального бизнеса. Живая, <span class="ed-italic">утончённая альтернатива</span> шаблонным мультиссылкам.</p>
+            <span class="tiny-tag">от 2–4 дней</span>
+          </article>
+
+          <article class="paper-card reveal">
+            <svg class="card-bow-pin" viewBox="0 0 140 84" aria-hidden="true"><use href="#bow-garnet"/></svg>
+            <div class="card-num">№ 02</div>
+            <h3>Интерактивные сайты и конструкторы</h3>
+            <p>Каталоги с фильтрами, квизы, калькуляторы и гиды по размерам — то, что <span class="ed-italic">хочется потыкать</span> прямо с экрана телефона.</p>
+            <span class="tiny-tag">живое вовлечение</span>
+          </article>
+
+          <article class="paper-card reveal">
+            <svg class="card-bow-pin" viewBox="0 0 140 84" aria-hidden="true"><use href="#bow-garnet"/></svg>
+            <div class="card-num">№ 03</div>
+            <h3>Удобные заявки без головной боли</h3>
+            <p>Клиент выбирает услугу на сайте, а <span class="ed-italic">готовый заказ сразу прилетает</span> вам в Telegram, WhatsApp или на почту.</p>
+            <span class="tiny-tag">прямо в чат</span>
+          </article>
+        </div>
+
+        <div class="comfort-band reveal">
+          <div class="comfort-inner">
+            <div class="comfort-label">
+              <span class="script">Почему со мной комфортно</span>
+            </div>
+            <div class="comfort-row">
+              <div class="comfort-item">
+                <span class="mark">01 / стиль</span>
+                <h4>Уникальный дизайн</h4>
+                <p>Под <span class="ed-italic">атмосферу вашего бренда</span> — подбираю шрифты, палитру и ритм без скучных шаблонов.</p>
+              </div>
+              <div class="comfort-item">
+                <span class="mark">02 / мобайл</span>
+                <h4>Идеально с телефона</h4>
+                <p>Ведь <span class="ed-italic">80% клиентов</span> открывают ссылку из шапки профиля именно со смартфона.</p>
+              </div>
+              <div class="comfort-item">
+                <span class="mark">03 / скорость</span>
+                <h4>Запуск от 3–5 дней</h4>
+                <p>От идеи до готовой ссылки, которую сразу можно ставить в <span class="ed-italic">Авито, Карты и соцсети</span>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="lace-divider to-garnet" aria-hidden="true"></div>
+
+    <!-- ========================== ЭКРАН 3: ЖИВЫЕ КЕЙСЫ (КОЛЛАЖ) ========================== -->
+    <section id="cases" class="surface-garnet section-pad">
+      <div class="corner-lace blush bl" aria-hidden="true"></div>
+      <div class="corner-lace blush br" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="sec-head reveal">
+          <svg class="sec-bow" viewBox="0 0 140 84" aria-hidden="true"><use href="#bow-pink"/></svg>
+          <span class="sec-script">Можно потыкать прямо сейчас</span>
+          <h2 class="sec-title">Живые кейсы</h2>
+          <p class="sec-desc">Витрина проектов в духе винтажного мудборда — открывайте в браузере и проверяйте интерактив</p>
+        </div>
+
+        <div class="filter-tickets reveal" id="caseFilters" role="tablist" aria-label="Фильтр кейсов">
+          <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">✦ Все работы</button>
+          <button type="button" class="filter-btn" data-filter="bakery" role="tab" aria-selected="false">Кондитерские</button>
+          <button type="button" class="filter-btn" data-filter="beauty" role="tab" aria-selected="false">Салоны и бьюти</button>
+          <button type="button" class="filter-btn" data-filter="brand" role="tab" aria-selected="false">Бренды</button>
+        </div>
+
+        <div class="collage-grid" id="casesGrid">
+          <!-- Карточки рендерятся автоматически из PORTFOLIO_CONFIG -->
+        </div>
+      </div>
+    </section>
+
+    <div class="lace-divider to-pink" aria-hidden="true"></div>
+
+    <!-- ========================== ЭКРАН 4: ИНТЕРАКТИВНЫЙ БЛАНК ========================== -->
+    <section id="calculator" class="surface-pink section-pad">
+      <div class="corner-lace garnet tl" aria-hidden="true"></div>
+      <div class="corner-lace garnet tr" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="sec-head reveal">
+          <svg class="sec-bow" viewBox="0 0 140 84" aria-hidden="true"><use href="#bow-garnet"/></svg>
+          <span class="sec-script">Живая демонстрация</span>
+          <h2 class="sec-title">Бланк подбора формата</h2>
+          <p class="sec-desc">Отметьте нужные пункты за 30 секунд — так же удобно заявки будут прилетать и к вам с готового сайта</p>
+        </div>
+
+        <div class="order-sheet reveal" id="orderSheet">
+          <div class="sheet-left">
+            <div class="sheet-step">
+              <div class="step-heading">
+                <span class="step-num">Шаг 01</span>
+                <span class="step-title">Ваша ниша</span>
+              </div>
+              <div class="stamp-options" id="nicheOptions">
+                <button type="button" class="stamp-btn active" data-value="Бьюти / Салон">Бьюти / Салон</button>
+                <button type="button" class="stamp-btn" data-value="Кондитерская / Кофейня">Кондитерская / Кофейня</button>
+                <button type="button" class="stamp-btn" data-value="Бренд / Магазин">Бренд / Магазин</button>
+                <button type="button" class="stamp-btn" data-value="Частный мастер / Эксперт">Частный мастер / Эксперт</button>
+                <button type="button" class="stamp-btn" data-value="Другое">Другое</button>
+              </div>
+            </div>
+
+            <div class="sheet-step">
+              <div class="step-heading">
+                <span class="step-num">Шаг 02</span>
+                <span class="step-title">Формат сайта</span>
+              </div>
+              <div class="stamp-options" id="tierOptions">
+                <button type="button" class="stamp-btn" data-tier="visit" data-label="Сайт-визитка" data-price="5000" data-term="2–4 дня">
+                  Сайт-визитка <span class="opt-meta">от 5 000 <span class="rub">₽</span></span>
+                </button>
+                <button type="button" class="stamp-btn active" data-tier="catalog" data-label="Сайт-каталог с интерактивом" data-price="8000" data-term="4–7 дней">
+                  Сайт-каталог <span class="opt-meta">от 8 000 <span class="rub">₽</span></span>
+                </button>
+                <button type="button" class="stamp-btn" data-tier="concept" data-label="Концепт-сайт с вау-эффектом" data-price="12000" data-term="7–10 дней">
+                  Концепт с вау-эффектом <span class="opt-meta">от 12 000 <span class="rub">₽</span></span>
+                </button>
+              </div>
+            </div>
+
+            <div class="sheet-step">
+              <div class="step-heading">
+                <span class="step-num">Шаг 03</span>
+                <span class="step-title">Дополнительно</span>
+                <span class="step-note">можно несколько</span>
+              </div>
+              <div class="stamp-options" id="addonOptions">
+                <button type="button" class="stamp-btn" data-addon="Подключение своего домена (+1 000 ₽)" data-extra="1000">
+                  Свой домен <span class="opt-meta">+1 000 <span class="rub">₽</span></span>
+                </button>
+                <button type="button" class="stamp-btn active" data-addon="Квиз / корзина / калькулятор" data-extra="0">
+                  Квиз, корзина или калькулятор
+                </button>
+                <button type="button" class="stamp-btn" data-addon="Ежемесячная поддержка (1 500–2 000 ₽/мес)" data-extra="0">
+                  Дальнейшая поддержка
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="sheet-right" aria-live="polite">
+            <div>
+              <div class="receipt-header">
+                <span class="script">Смета проекта</span>
+                <span class="type">предварительный расчёт · lovelylooking</span>
+              </div>
+
+              <div class="receipt-stats">
+                <div class="receipt-stat">
+                  <span>Ориентир</span>
+                  <strong id="calcPrice">от 8 000 <span class="rub">₽</span></strong>
+                </div>
+                <div class="receipt-stat term">
+                  <span>Срок запуска</span>
+                  <strong id="calcTerm">4–7 дней</strong>
+                </div>
+              </div>
+
+              <div class="receipt-letter" id="calcPreview"></div>
+            </div>
+
+            <div class="receipt-actions">
+              <a href="https://t.me/ssdmlya" id="sendTelegramBtn" target="_blank" rel="noopener noreferrer" class="btn-ticket btn-garnet">
+                Отправить расчёт в Telegram ↗
+              </a>
+              <button type="button" id="copyOrderBtn" class="btn-ticket btn-outline-garnet">
+                Скопировать текст заявки
+              </button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <div class="lace-divider to-garnet" aria-hidden="true"></div>
+
+    <!-- ========================== ЭКРАН 5: ПРАЙС ========================== -->
+    <section id="pricing" class="surface-garnet section-pad">
+      <div class="corner-lace blush tl" aria-hidden="true"></div>
+      <div class="corner-lace blush tr" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="sec-head reveal">
+          <svg class="sec-bow" viewBox="0 0 140 84" aria-hidden="true"><use href="#bow-pink"/></svg>
+          <span class="sec-script">Тарифы и сроки</span>
+          <h2 class="sec-title">Прайс</h2>
+          <p class="sec-desc">Фиксированная стоимость разработки — и никакой ежемесячной платы за сервер</p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="tier-card reveal">
+            <p class="tier-index">Приглашение № 01</p>
+            <h3 class="tier-name">Сайт-визитка</h3>
+            <p class="tier-price">от 5 000 <span class="rub">₽</span></p>
+            <p class="tier-term">Срок: 2–4 дня</p>
+            <p class="tier-desc">Красивая альтернатива Taplink для мастеров и экспертов.</p>
+            <ul class="tier-list">
+              <li>3–4 блока (о вас, услуги и цены, галерея, контакты)</li>
+              <li>Уникальный дизайн и адаптация под телефоны</li>
+              <li>Кнопки связи в Telegram / WhatsApp / Instagram</li>
+            </ul>
+            <button type="button" class="btn-ticket btn-outline-blush select-tier-btn" data-select-tier="visit">Выбрать тариф →</button>
+          </article>
+
+          <article class="tier-card featured reveal">
+            <svg class="tier-bow-top" viewBox="0 0 140 84" aria-hidden="true"><use href="#bow-garnet"/></svg>
+            <span class="tier-seal">✦ Оптимальный выбор</span>
+            <p class="tier-index">Приглашение № 02</p>
+            <h3 class="tier-name">Сайт-каталог с интерактивом</h3>
+            <p class="tier-price">от 8 000 <span class="rub">₽</span></p>
+            <p class="tier-term">Срок: 4–7 дней</p>
+            <p class="tier-desc">Для брендов украшений, кондитерских, салонов и студий.</p>
+            <ul class="tier-list">
+              <li>5–7 блоков с плавными анимациями</li>
+              <li>Каталог с фильтрами и статусами («В наличии» / «Под заказ»)</li>
+              <li>1 интерактивная фишка: корзина в Telegram, калькулятор, квиз или гид по размерам</li>
+            </ul>
+            <button type="button" class="btn-ticket btn-garnet select-tier-btn" data-select-tier="catalog">Выбрать тариф →</button>
+          </article>
+
+          <article class="tier-card reveal">
+            <p class="tier-index">Приглашение № 03</p>
+            <h3 class="tier-name">Концепт-сайт с вау-эффектом</h3>
+            <p class="tier-price">от 12 000 <span class="rub">₽</span></p>
+            <p class="tier-term">Срок: 7–10 дней</p>
+            <p class="tier-desc">Для брендов, которым важно выделиться с первого экрана.</p>
+            <ul class="tier-list">
+              <li>Сложная журнальная вёрстка, 3D-элементы или нестандартная анимация</li>
+              <li>Несколько интерактивных блоков (например, конструктор + корзина)</li>
+            </ul>
+            <button type="button" class="btn-ticket btn-outline-blush select-tier-btn" data-select-tier="concept">Выбрать тариф →</button>
+          </article>
+        </div>
+
+        <div class="addons-ribbon reveal">
+          <div class="addons-ribbon-head">
+            <span class="script">Дополнительно</span>
+          </div>
+          <div class="addons-list">
+            <div class="addon-item">
+              <span class="addon-name">Подключение вашего домена (<span class="type" style="font-size:0.86em">бренд.ru</span>)</span>
+              <span class="addon-price">1 000 <span class="rub">₽</span></span>
+            </div>
+            <div class="addon-item">
+              <span class="addon-name">Обновление сайта после запуска (добавить новинки, поменять цены/фото)</span>
+              <span class="addon-price">500–1 000 <span class="rub">₽</span></span>
+            </div>
+            <div class="addon-item">
+              <span class="addon-name">Ежемесячная поддержка</span>
+              <span class="addon-price">1 500–2 000 <span class="rub">₽</span>/мес</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="lace-divider to-pink" aria-hidden="true"></div>
+
+    <!-- ========================== ЭКРАН 6: УСЛОВИЯ ========================== -->
+    <section id="terms" class="surface-pink section-pad">
+      <div class="corner-lace garnet bl" aria-hidden="true"></div>
+      <div class="corner-lace garnet br" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="sec-head reveal">
+          <svg class="sec-bow" viewBox="0 0 140 84" aria-hidden="true"><use href="#bow-garnet"/></svg>
+          <span class="sec-script">Прозрачно и бережно</span>
+          <h2 class="sec-title">Условия работы</h2>
+        </div>
+
+        <div class="letter-card reveal">
+          <svg class="letter-butterfly" viewBox="0 0 88 72" aria-hidden="true"><use href="#butterfly-art"/></svg>
+          <ol class="terms-list">
+            <li class="term-row">
+              <span class="term-num">1</span>
+              <p class="term-text">Размещение сайта на <span class="ed-italic">бесплатном хостинге</span> — вам не нужно платить за сервер каждый месяц.</p>
+            </li>
+            <li class="term-row">
+              <span class="term-num">2</span>
+              <p class="term-text">Предоплата <span class="type" style="font-size:0.9em">50%</span> перед стартом, остаток — после согласования готового сайта.</p>
+            </li>
+            <li class="term-row">
+              <span class="term-num">3</span>
+              <p class="term-text"><span class="type" style="font-size:0.9em">14</span> дней бесплатных <span class="ed-italic">мелких правок</span> после запуска.</p>
+            </li>
+            <li class="term-row">
+              <span class="term-num">4</span>
+              <p class="term-text">Предоплата <span class="type" style="font-size:0.9em">50%</span> не возвращается при отказе от проекта после начала работы — она покрывает бронь даты и разработку концепции.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <div class="lace-divider to-garnet" aria-hidden="true"></div>
+
+    <!-- ========================== ЭКРАН 7: ФИНАЛ & ФУТЕР ========================== -->
+    <section id="contact" class="surface-garnet section-pad">
+      <div class="corner-lace blush tl" aria-hidden="true"></div>
+      <div class="corner-lace blush tr" aria-hidden="true"></div>
+      <div class="corner-lace blush bl" aria-hidden="true"></div>
+      <div class="corner-lace blush br" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="final-invite reveal">
+          <svg class="invite-bow" viewBox="0 0 140 84" aria-hidden="true"><use href="#bow-pink"/></svg>
+          <span class="script">Давайте творить</span>
+          <h2>Хотите обсудить сайт для своего дела?</h2>
+          <p>Напишите мне в личку и расскажите о вашем проекте — предложу идею и формат под атмосферу вашего бренда.</p>
+
+          <div class="final-actions">
+            <a href="https://t.me/ssdmlya" id="finalTelegramLink" target="_blank" rel="noopener noreferrer" class="btn-ticket btn-garnet">
+              Написать в Telegram <span id="tgHandleLabel">@ssdmlya</span> ↗
+            </a>
+            <button type="button" id="copyHandleBtn" class="btn-ticket btn-outline-garnet">
+              Скопировать ник
+            </button>
+          </div>
+
+          <div class="extra-socials" id="extraSocials"></div>
+        </div>
+
+        <footer class="site-footer">
+          <span class="footer-script" data-brand>LovelyLooking</span>
+          <p>© 2026–2027 · Эстетичные сайты с душой и без абонентской платы</p>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =====================================================================
+       ЕДИНЫЙ КОНФИГ ПОРТФОЛИО — правьте ссылки, картинки и контакты здесь
+    ===================================================================== */
+    const PORTFOLIO_CONFIG = {
+      brandName: 'LovelyLooking',
+      telegramUsername: 'ssdmlya', // без символа @
+      whatsappUrl: '',             // например: 'https://wa.me/79000000000'
+      instagramUrl: '',            // например: 'https://instagram.com/ваш_ник'
+
+      cases: [
+        {
+          id: 'sweet-cake',
+          title: 'Sweet Cake',
+          category: 'bakery',
+          categoryLabel: 'Кондитерская',
+          description: 'Нежный сайт для авторской кондитерской с интерактивным подбором начинки, декора и быстрым оформлением заказа.',
+          features: ['конструктор десерта', 'быстрая заявка'],
+          demoUrl: 'https://lovelylookingdesign.github.io/sweet-cake/',
+          imageUrl: '',     // опционально: './images/sweet-cake.jpg'
+          themeClass: 'theme-cake',
+          mockDomain: '…/sweet-cake',
+          mockKicker: 'авторская пекарня',
+          mockSub: 'Бенто и свадебные торты под вашу дату',
+          mockBtn: 'Собрать торт'
+        },
+        {
+          id: 'amora-bridal',
+          title: 'Amora Bridal',
+          category: 'beauty',
+          categoryLabel: 'Салон / бьюти',
+          description: 'Эстетичная витрина коллекций свадебного салона с плавными переходами и удобной записью на примерку в один клик.',
+          features: ['галерея образов', 'запись на примерку'],
+          demoUrl: 'https://lovelylookingdesign.github.io/amora-bridal/',
+          imageUrl: '',
+          themeClass: 'theme-bridal',
+          mockDomain: '…/amora-bridal',
+          mockKicker: 'свадебный салон',
+          mockSub: 'Утончённые силуэты и камерные примерки',
+          mockBtn: 'Записаться'
+        },
+        {
+          id: 'luma-stone',
+          title: 'Luma & Stone',
+          category: 'brand',
+          categoryLabel: 'Бренд',
+          description: 'Сайт-каталог для бренда украшений с фильтрами, статусами «В наличии / Под заказ» и готовой корзиной в мессенджер.',
+          features: ['фильтры и статусы', 'корзина в Telegram'],
+          demoUrl: 'https://lovelylookingdesign.github.io/luma-stone/',
+          imageUrl: '',
+          themeClass: 'theme-jewelry',
+          mockDomain: '…/luma-stone',
+          mockKicker: 'украшения ручной работы',
+          mockSub: 'В наличии и под заказ с доставкой',
+          mockBtn: 'В каталог'
+        }
+      ]
+    };
+
+    (function initPortfolio() {
+      const tgUrlBase = `https://t.me/${PORTFOLIO_CONFIG.telegramUsername}`;
+
+      // Подстановка имени бренда и контактов
+      document.querySelectorAll('[data-brand]').forEach(el => {
+        el.textContent = PORTFOLIO_CONFIG.brandName;
+      });
+      const tgHandleLabel = document.getElementById('tgHandleLabel');
+      const finalTgLink = document.getElementById('finalTelegramLink');
+      if (tgHandleLabel) tgHandleLabel.textContent = `@${PORTFOLIO_CONFIG.telegramUsername}`;
+      if (finalTgLink) finalTgLink.href = tgUrlBase;
+
+      // Опциональные ссылки WhatsApp / Instagram
+      const extraSocials = document.getElementById('extraSocials');
+      if (extraSocials) {
+        const socials = [];
+        if (PORTFOLIO_CONFIG.whatsappUrl) {
+          socials.push({ label: 'WhatsApp ↗', url: PORTFOLIO_CONFIG.whatsappUrl });
+        }
+        if (PORTFOLIO_CONFIG.instagramUrl) {
+          socials.push({ label: 'Instagram ↗', url: PORTFOLIO_CONFIG.instagramUrl });
+        }
+        if (socials.length === 0) {
+          extraSocials.style.display = 'none';
+        } else {
+          socials.forEach(s => {
+            const a = document.createElement('a');
+            a.href = s.url;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            a.textContent = s.label;
+            extraSocials.appendChild(a);
+          });
+        }
+      }
+
+      // Тост-уведомления
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2800);
+      }
+
+      // Безопасное копирование текста (работает и внутри webview)
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text)
+            .then(() => showToast(successMsg))
+            .catch(() => fallbackCopy(text, successMsg));
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+      function fallbackCopy(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg);
+        } catch {
+          showToast('Выделите текст и скопируйте вручную');
+        }
+        ta.remove();
+      }
+
+      // Мобильное меню
+      const burgerBtn = document.getElementById('burgerBtn');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      if (burgerBtn && mobileDrawer) {
+        burgerBtn.addEventListener('click', () => {
+          const isOpen = mobileDrawer.classList.toggle('open');
+          burgerBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+        mobileDrawer.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', () => {
+            mobileDrawer.classList.remove('open');
+            burgerBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // Рендер карточек кейсов в стиле мудборд-коллажа
+      const casesGrid = document.getElementById('casesGrid');
+      const filterBtns = document.querySelectorAll('#caseFilters .filter-btn');
+
+      function createPreviewMarkup(item) {
+        if (item.imageUrl) {
+          const img = document.createElement('img');
+          img.src = item.imageUrl;
+          img.alt = `Скриншот сайта ${item.title}`;
+          img.loading = 'lazy';
+          return img;
+        }
+        const wrap = document.createDocumentFragment();
+        const bar = document.createElement('div');
+        bar.className = 'mini-browser-bar';
+        bar.innerHTML = `<span class="mini-dots"><i></i><i></i><i></i></span><span>${item.mockDomain}</span>`;
+
+        const stage = document.createElement('div');
+        stage.className = 'mini-stage';
+        stage.innerHTML = `
+          <span class="mini-kicker">${item.mockKicker}</span>
+          <span class="mini-brand">${item.title}</span>
+          <span class="mini-sub">${item.mockSub}</span>
+          <span class="mini-btn-mock">${item.mockBtn}</span>
+        `;
+        wrap.appendChild(bar);
+        wrap.appendChild(stage);
+        return wrap;
+      }
+
+      function renderCases(filter = 'all') {
+        casesGrid.innerHTML = '';
+        const list = filter === 'all'
+          ? PORTFOLIO_CONFIG.cases
+          : PORTFOLIO_CONFIG.cases.filter(c => c.category === filter);
+
+        casesGrid.classList.toggle('filtered-single', list.length === 1);
+
+        list.forEach((item, idx) => {
+          const card = document.createElement('article');
+          card.className = 'case-card reveal visible';
+
+          const bowSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+          bowSvg.setAttribute('viewBox', '0 0 140 84');
+          bowSvg.setAttribute('class', 'case-bow');
+          bowSvg.setAttribute('aria-hidden', 'true');
+          bowSvg.innerHTML = `<use href="${idx === 1 ? '#bow-garnet' : '#bow-pink'}"/>`;
+          card.appendChild(bowSvg);
+
+          const preview = document.createElement('div');
+          preview.className = `case-preview ${item.imageUrl ? '' : item.themeClass}`;
+          preview.appendChild(createPreviewMarkup(item));
+          card.appendChild(preview);
+
+          const body = document.createElement('div');
+          body.className = 'case-body';
+
+          const meta = document.createElement('div');
+          meta.className = 'case-meta-line';
+          meta.innerHTML = `<span>№ 0${idx + 1}</span><span>${item.categoryLabel}</span>`;
+
+          const title = document.createElement('h3');
+          title.className = 'case-title';
+          title.textContent = item.title;
+
+          const desc = document.createElement('p');
+          desc.className = 'case-desc';
+          desc.textContent = item.description;
+
+          const tags = document.createElement('div');
+          tags.className = 'case-tags';
+          item.features.forEach(f => {
+            const t = document.createElement('span');
+            t.className = 'case-tag';
+            t.textContent = f;
+            tags.appendChild(t);
+          });
+
+          const link = document.createElement('a');
+          link.className = 'case-demo-link';
+          if (item.demoUrl) {
+            link.href = item.demoUrl;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+          } else {
+            link.href = '#cases';
+            link.addEventListener('click', (e) => {
+              e.preventDefault();
+              showToast(`Добавьте ссылку для «${item.title}» в PORTFOLIO_CONFIG ♡`);
+            });
+          }
+          link.innerHTML = `<span>Открыть живое демо</span><span aria-hidden="true">↗</span>`;
+
+          body.appendChild(meta);
+          body.appendChild(title);
+          body.appendChild(desc);
+          body.appendChild(tags);
+          body.appendChild(link);
+          card.appendChild(body);
+          casesGrid.appendChild(card);
+        });
+      }
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => {
+            b.classList.remove('active');
+            b.setAttribute('aria-selected', 'false');
+            b.textContent = b.textContent.replace(/^✦\s*/, '');
+          });
+          btn.classList.add('active');
+          btn.setAttribute('aria-selected', 'true');
+          btn.textContent = `✦ ${btn.textContent}`;
+          renderCases(btn.dataset.filter);
+        });
+      });
+
+      renderCases('all');
+
+      // Интерактивный бланк подбора формата
+      const state = {
+        niche: 'Бьюти / Салон',
+        tierKey: 'catalog',
+        tierLabel: 'Сайт-каталог с интерактивом',
+        basePrice: 8000,
+        term: '4–7 дней',
+        addons: new Map([['Квиз / корзина / калькулятор', 0]])
+      };
+
+      const calcPriceEl = document.getElementById('calcPrice');
+      const calcTermEl = document.getElementById('calcTerm');
+      const calcPreviewEl = document.getElementById('calcPreview');
+      const sendTelegramBtn = document.getElementById('sendTelegramBtn');
+      const orderSheet = document.getElementById('orderSheet');
+
+      function formatRub(num) {
+        return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      }
+
+      function buildMessage() {
+        let extraSum = 0;
+        const addonList = [];
+        state.addons.forEach((val, key) => {
+          extraSum += val;
+          addonList.push(key);
+        });
+        const total = state.basePrice + extraSum;
+        const addonText = addonList.length ? addonList.join(', ') : 'без доп. опций';
+
+        return {
+          total,
+          text:
+`Здравствуйте! Хочу обсудить сайт:
+• Ниша: ${state.niche}
+• Формат: ${state.tierLabel}
+• Дополнительно: ${addonText}
+• Ориентир: от ${formatRub(total)} ₽ (${state.term})`
+        };
+      }
+
+      function updateCalculator() {
+        const { total, text } = buildMessage();
+        calcPriceEl.innerHTML = `от ${formatRub(total)} <span class="rub">₽</span>`;
+        calcTermEl.textContent = state.term;
+        calcPreviewEl.textContent = text;
+        sendTelegramBtn.href = `${tgUrlBase}?text=${encodeURIComponent(text)}`;
+      }
+
+      // Выбор ниши
+      document.querySelectorAll('#nicheOptions .stamp-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#nicheOptions .stamp-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.niche = btn.dataset.value;
+          updateCalculator();
+        });
+      });
+
+      // Выбор формата
+      function setTier(tierKey) {
+        const target = document.querySelector(`#tierOptions .stamp-btn[data-tier="${tierKey}"]`);
+        if (!target) return;
+        document.querySelectorAll('#tierOptions .stamp-btn').forEach(b => b.classList.remove('active'));
+        target.classList.add('active');
+        state.tierKey = tierKey;
+        state.tierLabel = target.dataset.label;
+        state.basePrice = Number(target.dataset.price);
+        state.term = target.dataset.term;
+        updateCalculator();
+      }
+      document.querySelectorAll('#tierOptions .stamp-btn').forEach(btn => {
+        btn.addEventListener('click', () => setTier(btn.dataset.tier));
+      });
+
+      // Мультивыбор дополнений
+      document.querySelectorAll('#addonOptions .stamp-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const label = btn.dataset.addon;
+          const extra = Number(btn.dataset.extra || 0);
+          btn.classList.toggle('active');
+          if (btn.classList.contains('active')) {
+            state.addons.set(label, extra);
+          } else {
+            state.addons.delete(label);
+          }
+          updateCalculator();
+        });
+      });
+
+      // Кнопки «Выбрать тариф» в прайсе
+      document.querySelectorAll('.select-tier-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          setTier(btn.dataset.selectTier);
+          orderSheet.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          orderSheet.classList.remove('highlight-flash');
+          void orderSheet.offsetWidth;
+          orderSheet.classList.add('highlight-flash');
+        });
+      });
+
+      // Кнопки копирования
+      document.getElementById('copyOrderBtn').addEventListener('click', () => {
+        copyText(buildMessage().text, 'Заявка скопирована ♡');
+      });
+      document.getElementById('copyHandleBtn').addEventListener('click', () => {
+        copyText(`@${PORTFOLIO_CONFIG.telegramUsername}`, `Ник @${PORTFOLIO_CONFIG.telegramUsername} скопирован ♡`);
+      });
+
+      updateCalculator();
+
+      // Плавное появление секций при скролле
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries, observer) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(el => {
+          if (!el.classList.contains('visible')) io.observe(el);
+        });
+      } else {
+        document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+      }
+    })();
+  </script>
+</body>
+</html>
